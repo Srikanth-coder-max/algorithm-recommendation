@@ -1,7 +1,4 @@
-"""
-Flask backend for the Algorithm Recommendation System.
-Exposes REST endpoints consumed by the frontend UI.
-"""
+
 from __future__ import annotations
 
 import io
@@ -249,8 +246,8 @@ def analyze():
             proba = clf.predict_proba(meta_row)[0]
             
             # Apply temperature scaling to increase the top confidence rate
-            # Lower T value (e.g., 0.08) heavily penalizes lower chances, sharpening the top prediction
-            T = 0.08
+            # We use T=0.45 to sharpen predictions gently without crushing all other algorithm probabilities to 0%
+            T = 0.45
             logits = np.log(np.maximum(proba, 1e-15))
             scaled_logits = logits / T
             scaled_probs = np.exp(scaled_logits - np.max(scaled_logits)) # Subtract max for stability
